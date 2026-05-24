@@ -14,7 +14,7 @@ def main() -> None:
     match args.command:
         case "search":
              # print the search query here
-             pass
+             print(f"Searching for: {args.query}")
         case _:
             parser.print_help()
 
