@@ -1,4 +1,4 @@
-import re
+import re, string
 
 STOP_WORDS = {
     "the", "a", "an", "is", "in", "of", "and", "to", "it",
@@ -32,3 +32,15 @@ def process_text(text: str) -> list[str]:
     tokens = [t for t in tokens if t not in STOP_WORDS]  # 4. stop words
     tokens = [stem(t) for t in tokens]         # 5. stem
     return tokens
+
+
+ 
+ 
+def remove_punctuation(text: str) -> str:
+    """Remove all punctuation from text using str.translate().
+ 
+    Examples:
+        "Boots the bear!" -> "Boots the bear"
+        "The wonderful bear, Boots" -> "The wonderful bear Boots"
+    """
+    return text.translate(str.maketrans("", "", string.punctuation))
